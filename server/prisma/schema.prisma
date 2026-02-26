@@ -1,0 +1,16 @@
+// This is your Prisma schema file,
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model UserAadhar {
+  id           String  @id @default(uuid())
+  aadharNumber String  @unique
+  createdAt    DateTime @default(now())
+}

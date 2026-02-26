@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# env files
+.env
+.env.*
+server/.env
+client/.env
+
+# logs
+*.log
+
+# prisma
+server/generated/
+server/generated/prisma/
+
+# build output
+dist/
+build/
