@@ -2,15 +2,48 @@
 
 generator client {
   provider = "prisma-client-js"
-  output   = "../generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
 }
 
-model UserAadhar {
-  id           String  @id @default(uuid())
-  aadharNumber String  @unique
+model User {
+  id           String   @id @default(uuid())
+  aadharNumber String   @unique
   createdAt    DateTime @default(now())
+  profile      UserProfile? 
+}
+
+model OtpRequest {
+  id            String   @id @default(uuid())
+  aadharNumber  String
+  otp           String
+  expiresAt     DateTime
+  verified      Boolean  @default(false)
+  createdAt     DateTime @default(now())
+}
+
+model UserProfile {
+  id            String   @id @default(uuid())
+  userId        String   @unique
+
+  firstName     String
+  lastName      String
+  dateOfBirth   DateTime
+  gender        String
+  mobile        String
+
+  house         String
+  street        String
+  city          String
+  state         String
+  pincode       String
+
+  identityProof String
+  addressProof  String
+
+  createdAt     DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
 }

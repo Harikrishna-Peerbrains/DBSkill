@@ -1,9 +1,10 @@
-import Fastify from "fastify";
 import dotenv from "dotenv";
+dotenv.config();
+import Fastify from "fastify";
 import prismaPlugin from "./plugins/prisma.js";
 import authRoutes from "./routes/auth.routes.js";
-
-dotenv.config();
+import fastifyJwt from "@fastify/jwt";
+import authPlugin from "./plugins/auth.plugin.js";
 
 const fastify = Fastify({
   logger: true,
@@ -12,6 +13,10 @@ const fastify = Fastify({
 async function start() {
   try {
     await fastify.register(prismaPlugin);
+    await fastify.register(fastifyJwt, {
+      secret: process.env.JWT_SECRET,
+    });
+    await fastify.register(authPlugin);
     await fastify.register(authRoutes, { prefix: "/auth" });
 
     fastify.setErrorHandler((error, request, reply) => {
