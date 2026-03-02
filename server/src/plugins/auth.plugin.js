@@ -1,4 +1,6 @@
-export default async function (fastify) {
+import fp from "fastify-plugin";
+
+async function authPlugin(fastify) {
   fastify.decorate("authenticate", async (request, reply) => {
     try {
       await request.jwtVerify();
@@ -10,3 +12,5 @@ export default async function (fastify) {
     }
   });
 }
+
+export default fp(authPlugin);
